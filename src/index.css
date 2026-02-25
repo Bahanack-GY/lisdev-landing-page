@@ -1,0 +1,377 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #283852;
+  --color-navy-light: #344968;
+  --color-navy-dark: #1a2538;
+  --color-dark: #060b18;
+  --color-dark-card: #0c1425;
+  --color-dark-surface: #111d35;
+  --color-cyan: #00d4ff;
+  --color-cyan-dim: #00d4ff26;
+  --color-cyan-glow: #00d4ff40;
+  --color-purple: #7c3aed;
+  --color-text-primary: #e2e8f0;
+  --color-text-muted: #94a3b8;
+  --color-text-dim: #475569;
+  --color-border: #283852;
+  --color-border-glow: #00d4ff1a;
+
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* Custom breakpoint for large watches / ultra-small phones */
+  --breakpoint-xs: 360px;
+}
+
+/* ═══════════════════════════════════════════
+   BASE STYLES
+   ═══════════════════════════════════════════ */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-dark);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: var(--color-cyan);
+  color: var(--color-dark);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-navy);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-navy-light);
+}
+
+/* ═══════════════════════════════════════════
+   GRID BACKGROUND
+   ═══════════════════════════════════════════ */
+
+.grid-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(0, 212, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 212, 255, 0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, black 20%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, black 20%, transparent 70%);
+}
+
+/* ═══════════════════════════════════════════
+   NOISE OVERLAY
+   ═══════════════════════════════════════════ */
+
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px 256px;
+}
+
+/* ═══════════════════════════════════════════
+   ORBITAL RING ANIMATION
+   ═══════════════════════════════════════════ */
+
+.orbital-container {
+  perspective: 800px;
+  transform-style: preserve-3d;
+}
+
+.orbital-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid;
+  transform-style: preserve-3d;
+}
+
+.orbital-ring-1 {
+  width: 320px;
+  height: 320px;
+  border-color: rgba(0, 212, 255, 0.15);
+  animation: orbit-1 12s linear infinite;
+}
+
+.orbital-ring-2 {
+  width: 240px;
+  height: 240px;
+  border-color: rgba(0, 212, 255, 0.25);
+  animation: orbit-2 8s linear infinite;
+}
+
+.orbital-ring-3 {
+  width: 160px;
+  height: 160px;
+  border-color: rgba(124, 58, 237, 0.2);
+  animation: orbit-3 15s linear infinite;
+}
+
+.orbital-dot {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-cyan);
+  box-shadow: 0 0 12px var(--color-cyan), 0 0 24px rgba(0, 212, 255, 0.3);
+}
+
+.orbital-dot-purple {
+  background: var(--color-purple);
+  box-shadow: 0 0 12px var(--color-purple), 0 0 24px rgba(124, 58, 237, 0.3);
+}
+
+.orbital-core {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-cyan);
+  box-shadow: 0 0 20px var(--color-cyan), 0 0 40px rgba(0, 212, 255, 0.4), 0 0 80px rgba(0, 212, 255, 0.2);
+  animation: core-pulse 3s ease-in-out infinite;
+}
+
+@keyframes orbit-1 {
+  from { transform: rotateX(70deg) rotateZ(0deg); }
+  to { transform: rotateX(70deg) rotateZ(360deg); }
+}
+
+@keyframes orbit-2 {
+  from { transform: rotateX(50deg) rotateY(30deg) rotateZ(0deg); }
+  to { transform: rotateX(50deg) rotateY(30deg) rotateZ(-360deg); }
+}
+
+@keyframes orbit-3 {
+  from { transform: rotateX(35deg) rotateY(-20deg) rotateZ(0deg); }
+  to { transform: rotateX(35deg) rotateY(-20deg) rotateZ(360deg); }
+}
+
+@keyframes core-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.3); opacity: 0.8; }
+}
+
+/* ═══════════════════════════════════════════
+   GLOW EFFECTS
+   ═══════════════════════════════════════════ */
+
+.glow-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-cyan), transparent);
+  opacity: 0.4;
+}
+
+.glow-border {
+  position: relative;
+}
+
+.glow-border::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.3), transparent 40%, transparent 60%, rgba(124, 58, 237, 0.2));
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  -webkit-mask-composite: xor;
+  pointer-events: none;
+}
+
+/* ═══════════════════════════════════════════
+   TEXT GRADIENT
+   ═══════════════════════════════════════════ */
+
+.text-gradient {
+  background: linear-gradient(135deg, #e2e8f0 0%, #00d4ff 50%, #7c3aed 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-cyan {
+  background: linear-gradient(135deg, #00d4ff, #00a8cc);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ═══════════════════════════════════════════
+   SCROLL INDICATOR
+   ═══════════════════════════════════════════ */
+
+.scroll-indicator {
+  width: 24px;
+  height: 40px;
+  border: 2px solid rgba(0, 212, 255, 0.3);
+  border-radius: 12px;
+  position: relative;
+}
+
+.scroll-indicator::after {
+  content: "";
+  position: absolute;
+  width: 4px;
+  height: 8px;
+  background: var(--color-cyan);
+  border-radius: 2px;
+  left: 50%;
+  top: 6px;
+  transform: translateX(-50%);
+  animation: scroll-bounce 2s ease-in-out infinite;
+}
+
+@keyframes scroll-bounce {
+  0%, 100% { top: 6px; opacity: 1; }
+  50% { top: 20px; opacity: 0.3; }
+}
+
+/* ═══════════════════════════════════════════
+   TYPING CURSOR
+   ═══════════════════════════════════════════ */
+
+.typing-cursor::after {
+  content: "▊";
+  color: var(--color-cyan);
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* ═══════════════════════════════════════════
+   LOGO SCROLL
+   ═══════════════════════════════════════════ */
+
+.logo-scroll-track {
+  display: flex;
+  width: max-content;
+  animation: logo-scroll 40s linear infinite;
+}
+
+.logo-scroll-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes logo-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ═══════════════════════════════════════════
+   CARD HOVER GLOW
+   ═══════════════════════════════════════════ */
+
+.card-glow {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-glow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  background: radial-gradient(
+    600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(0, 212, 255, 0.06),
+    transparent 40%
+  );
+}
+
+.card-glow:hover::before {
+  opacity: 1;
+}
+
+/* ═══════════════════════════════════════════
+   WATCH & SMALL SCREEN OVERRIDES
+   ═══════════════════════════════════════════ */
+
+/* Ultra-small screens: smartwatches (< 280px) */
+@media (max-width: 279px) {
+  .grid-bg {
+    background-size: 30px 30px;
+  }
+
+  .noise-overlay {
+    display: none;
+  }
+
+  .glow-line {
+    display: none;
+  }
+
+  /* Disable card glow pseudo-elements (no hover on watch) */
+  .card-glow::before,
+  .glow-border::after {
+    display: none;
+  }
+}
+
+/* Small screens: large watches / tiny phones (< 360px) */
+@media (max-width: 359px) {
+  .grid-bg {
+    background-size: 40px 40px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 3px;
+  }
+}
+
+/* ═══════════════════════════════════════════
+   TOUCH DEVICE OVERRIDES
+   ═══════════════════════════════════════════ */
+
+@media (hover: none) {
+  .card-glow::before {
+    display: none;
+  }
+}
+
+/* ═══════════════════════════════════════════
+   REDUCED MOTION
+   ═══════════════════════════════════════════ */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  .orbital-ring-1,
+  .orbital-ring-2,
+  .orbital-ring-3,
+  .orbital-core,
+  .scroll-indicator::after {
+    animation: none;
+  }
+}
